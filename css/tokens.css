@@ -1,0 +1,71 @@
+/* ==========================================================================
+   NEHA GANDHI STUDIO — BRAND PROFILE PDF THEME TOKENS
+   Sampled directly from Brand Profile.pdf (Page 1 Logo & Pages 2–8):
+   - Cream background:     #EEF0E1 (primary light canvas)
+   - Lifted cream card:    #F6F7EE (card & input surface on cream)
+   - Deep maroon:          #843F32 (headings, body text, alternating sections)
+   - Deep maroon dark:     #662E24 (high-contrast button ink & hero overlay)
+   - Lotus pink:           #E3A0B0 (accents, borders, buttons, labels)
+   - Leaf green:           #6E8F3C (tiny accents only: lotus leaves & dots)
+   ========================================================================== */
+
+:root {
+  --cream: #EEF0E1;
+  --cream-card: #F6F7EE;
+  --ivory-bright: #F8F3E8;
+  --champagne: #F3EBDD;
+  --champagne-muted: #EAE0D2;
+  --maroon: #843F32;
+  --maroon-deep: #662E24;
+  --pink: #E3A0B0;
+  --pink-soft: #F0C6D0;
+  --blush-bright: #F5D4DC;
+  --leaf: #6E8F3C;
+
+  /* Context Defaults (Light Cream-First Theme) */
+  --section-bg: var(--cream);
+  --section-card-bg: var(--cream-card);
+  --section-text: var(--maroon-deep);
+  --section-text-body: var(--maroon);
+  --section-text-muted: rgba(132, 63, 50, 0.72);
+  --section-border: rgba(227, 160, 176, 0.55);
+  --section-border-strong: var(--pink);
+  --section-accent: var(--maroon);
+  --btn-secondary-border: var(--maroon);
+  --btn-secondary-text: var(--maroon-deep);
+
+  /* Unified Hero Typography Variables */
+  --font-heading: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+  --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-accent: "Cormorant Garamond", Georgia, serif;
+
+  /* Hero Aliases (keeps hero rules untouched) */
+  --font-display: var(--font-heading);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-accent);
+
+  /* Motion & Timing */
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-slow: 0.9s;
+
+  /* Layout Rhythm */
+  --header-height: 76px;
+  --container-max: 1320px;
+  --gutter-desktop: 6vw;
+}
+
+/* Alternating Deep Maroon Section Context (Warm Ivory & Blush Text) */
+.section-maroon {
+  --section-bg: var(--maroon);
+  --section-card-bg: rgba(238, 240, 225, 0.06);
+  --section-text: var(--ivory-bright);
+  --section-text-body: var(--champagne);
+  --section-text-muted: var(--champagne-muted);
+  --section-border: rgba(245, 212, 220, 0.36);
+  --section-border-strong: var(--pink);
+  --section-accent: var(--blush-bright);
+  --btn-secondary-border: rgba(248, 243, 232, 0.85);
+  --btn-secondary-text: var(--ivory-bright);
+  background-color: var(--maroon);
+  color: var(--ivory-bright);
+}

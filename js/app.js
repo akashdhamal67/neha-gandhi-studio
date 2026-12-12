@@ -1,0 +1,382 @@
+import { getDesignBySlug } from './data/studioData.js?v=28';
+import { renderMediaSlot } from './utils/mediaSlot.js?v=28';
+import { renderHeader, renderFooter } from './components/header.js?v=28';
+import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=28';
+import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=28';
+
+const appRoot = document.getElementById('app');
+
+function parseRoute() {
+  const hash = window.location.hash || '#/';
+  const clean = hash.startsWith('#') ? hash.slice(1) : hash;
+
+  if (clean.startsWith('/collections/')) {
+    const slug = clean.replace('/collections/', '').replace(/\/$/, '');
+    return { view: 'collection', slug };
+  }
+  if (clean.startsWith('/designs/')) {
+    const slug = clean.replace('/designs/', '').replace(/\/$/, '');
+    return { view: 'design', slug };
+  }
+  return { view: 'home', anchor: clean.startsWith('/') ? null : clean };
+}
+
+function renderApp({ scrollToTop = true } = {}) {
+  const route = parseRoute();
+  let pageHtml = '';
+
+  if (route.view === 'collection') {
+    pageHtml = renderCollectionView(route.slug);
+  } else if (route.view === 'design') {
+    pageHtml = renderDesignDetailView(route.slug);
+  } else {
+    pageHtml = renderHomeView();
+  }
+
+  appRoot.innerHTML = `
+    ${renderHeader()}
+    ${pageHtml}
+    ${renderFooter()}
+    ${renderEnquiryModal()}
+  `;
+
+  if (scrollToTop && !route.anchor) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if (route.anchor) {
+    setTimeout(() => scrollToSection(route.anchor), 60);
+  }
+
+  initRevealObserver();
+  initHeroVideoPlayback();
+  initHoverVideos();
+  updateHeaderScrollState();
+}
+
+function navigateTo(path) {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  const current = parseRoute();
+
+  if (normalized === '/' && current.view === 'home') {
+    if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '#home') {
+      history.replaceState(null, '', '#/');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  window.location.hash = `#${normalized}`;
+}
+
+function scrollToSection(sectionId) {
+  const route = parseRoute();
+  if (sectionId === 'home' || sectionId === 'top') {
+    if (route.view !== 'home') {
+      window.location.hash = '#/';
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if (route.view !== 'home') {
+    window.location.hash = `#/${sectionId ? '' : ''}`;
+    setTimeout(() => {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        const headerH = document.getElementById('studio-header')?.offsetHeight || 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerH;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    }, 80);
+    return;
+  }
+
+  const target = document.getElementById(sectionId);
+  if (!target) return;
+  const headerH = document.getElementById('studio-header')?.offsetHeight || 80;
+  const top = target.getBoundingClientRect().top + window.scrollY - headerH;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+}
+
+/* Intersection Observer for Staggered Editorial Reveals */
+function initRevealObserver() {
+  const targets = document.querySelectorAll('.reveal-target');
+  if (!targets.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach((el) => el.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
+/* Hero Autoplay Video with Smooth Reveal & Blocked-Autoplay Fallback */
+function initHeroVideoPlayback() {
+  const videos = document.querySelectorAll('.hero-media-layer video, .collection-hero-media video');
+  if (!videos.length) return;
+
+  videos.forEach((video) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const markReady = () => video.classList.add('is-ready');
+    const tryPlay = () => {
+      if (!document.contains(video)) return;
+      video.muted = true;
+      const promise = video.play();
+      if (promise !== undefined) {
+        promise.then(markReady).catch(() => {
+          markReady();
+          const resumeOnInteract = () => {
+            video.muted = true;
+            video.play().catch(() => {});
+          };
+          window.addEventListener('pointerdown', resumeOnInteract, { once: true });
+        });
+      } else {
+        markReady();
+      }
+    };
+
+    if (video.readyState >= 2) {
+      markReady();
+      tryPlay();
+    } else {
+      video.addEventListener('loadeddata', markReady, { once: true });
+      video.addEventListener('canplay', tryPlay, { once: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && video.paused && document.contains(video)) {
+        tryPlay();
+      }
+    });
+  });
+}
+
+/* Hover Video Playback on Collection Cards */
+function initHoverVideos() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('[data-hover-video="true"]').forEach((slot) => {
+    const video = slot.querySelector('.media-slot-video-hover');
+    if (!video) return;
+
+    const card = slot.closest('.collection-card') || slot;
+    card.addEventListener('mouseenter', () => {
+      video.classList.add('active');
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => {
+      video.classList.remove('active');
+      video.pause();
+    });
+  });
+}
+
+function updateHeaderScrollState() {
+  const header = document.getElementById('studio-header');
+  if (!header) return;
+  header.classList.toggle('is-scrolled', window.scrollY > 36);
+
+  const navLinks = document.querySelectorAll('.header-nav .nav-link[data-scroll]');
+  let activeId = null;
+  const threshold = (header.offsetHeight || 76) + 80;
+  navLinks.forEach((link) => {
+    const sec = document.getElementById(link.getAttribute('data-scroll'));
+    if (sec && sec.getBoundingClientRect().top <= threshold) {
+      activeId = link.getAttribute('data-scroll');
+    }
+  });
+  navLinks.forEach((link) => {
+    link.classList.toggle('is-active', link.getAttribute('data-scroll') === activeId);
+  });
+}
+
+/* Mobile Drawer Control */
+function setDrawerOpen(isOpen) {
+  const drawer = document.getElementById('mobile-drawer');
+  const trigger = document.getElementById('mobile-menu-open');
+  if (!drawer) return;
+  drawer.classList.toggle('is-open', isOpen);
+  drawer.setAttribute('aria-hidden', String(!isOpen));
+  if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
+/* Enquiry Modal Control */
+function openEnquiryModal({ subject = 'Private Studio Appointment', enquiryType = 'Pre-Book Piece', prefillNotes = '' } = {}) {
+  const modal = document.getElementById('enquiry-modal');
+  const pill = document.getElementById('enquiry-subject-pill');
+  const subjectInput = document.getElementById('enquiry-subject-input');
+  const typeSelect = document.getElementById('enquiry-type');
+  const notesInput = document.getElementById('enquiry-notes');
+  const formContainer = document.getElementById('enquiry-form-container');
+  const successContainer = document.getElementById('enquiry-success-container');
+
+  if (!modal) return;
+  if (pill) pill.textContent = subject;
+  if (subjectInput) subjectInput.value = subject;
+  if (typeSelect && enquiryType) typeSelect.value = enquiryType;
+  if (notesInput && prefillNotes) notesInput.value = prefillNotes;
+  if (formContainer) formContainer.hidden = false;
+  if (successContainer) successContainer.hidden = true;
+
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEnquiryModal() {
+  const modal = document.getElementById('enquiry-modal');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+/* Custom Crosshair Cursor (Desktop Fine Pointer) */
+function initCustomCursor() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  const cursor = document.getElementById('custom-cursor');
+  const label = document.getElementById('custom-cursor-label');
+  if (!cursor) return;
+
+  window.addEventListener('mousemove', (e) => {
+    cursor.classList.add('is-active');
+    cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+
+    const target = e.target.closest('[data-cursor]');
+    const state = target ? target.getAttribute('data-cursor') : 'default';
+    cursor.setAttribute('data-state', state);
+    if (label) {
+      label.textContent = state === 'explore' || state === 'view' ? state : '';
+    }
+  });
+
+  document.addEventListener('mouseleave', () => {
+    cursor.classList.remove('is-active');
+  });
+}
+
+/* Global Delegated Event Listeners */
+document.addEventListener('click', (e) => {
+  const navEl = e.target.closest('[data-nav]');
+  if (navEl) {
+    e.preventDefault();
+    setDrawerOpen(false);
+    navigateTo(navEl.getAttribute('data-nav'));
+    return;
+  }
+
+  const scrollEl = e.target.closest('[data-scroll]');
+  if (scrollEl) {
+    e.preventDefault();
+    setDrawerOpen(false);
+    scrollToSection(scrollEl.getAttribute('data-scroll'));
+    return;
+  }
+
+  if (e.target.closest('#mobile-menu-open')) {
+    setDrawerOpen(true);
+    return;
+  }
+
+  if (e.target.closest('#mobile-menu-close') || e.target.closest('[data-close-drawer]')) {
+    setDrawerOpen(false);
+  }
+
+  const enquiryBtn = e.target.closest('[data-open-enquiry]');
+  if (enquiryBtn) {
+    openEnquiryModal({
+      subject: enquiryBtn.getAttribute('data-open-enquiry'),
+      enquiryType: enquiryBtn.getAttribute('data-enquiry-type') || 'Pre-Book Piece',
+    });
+    return;
+  }
+
+  if (e.target.closest('#design-prebook-btn')) {
+    const btn = e.target.closest('#design-prebook-btn');
+    const designName = btn.getAttribute('data-design-name');
+    const fit = document.getElementById('custom-fit')?.value || '';
+    const palette = document.getElementById('custom-palette')?.value || '';
+    const styling = document.getElementById('custom-styling')?.value || '';
+    openEnquiryModal({
+      subject: designName,
+      enquiryType: 'Pre-Book Piece',
+      prefillNotes: `Occasion: ${fit}\nSizing: ${palette}\nStyling: ${styling}`,
+    });
+    return;
+  }
+
+  const thumbBtn = e.target.closest('[data-gallery-index]');
+  if (thumbBtn) {
+    const idx = Number(thumbBtn.getAttribute('data-gallery-index'));
+    const slug = thumbBtn.getAttribute('data-design-slug');
+    const design = getDesignBySlug(slug);
+    const frame = document.getElementById('design-main-frame');
+    if (design && design.gallery[idx] && frame) {
+      frame.innerHTML = renderMediaSlot(design.gallery[idx], {
+        alt: `${design.name} — ${design.gallery[idx].angle}`,
+        autoplayVideo: true,
+      });
+      document.querySelectorAll('.design-thumb-btn').forEach((b) => b.classList.remove('is-active'));
+      thumbBtn.classList.add('is-active');
+    }
+    return;
+  }
+
+  if (e.target.closest('#enquiry-modal-close') || e.target.closest('#enquiry-done-btn')) {
+    closeEnquiryModal();
+    return;
+  }
+
+  if (e.target.id === 'enquiry-modal') {
+    closeEnquiryModal();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeEnquiryModal();
+    setDrawerOpen(false);
+  }
+  if (e.key === 'Enter' && e.target.matches('[role="button"][data-nav]')) {
+    e.preventDefault();
+    navigateTo(e.target.getAttribute('data-nav'));
+  }
+});
+
+document.addEventListener('submit', (e) => {
+  if (e.target.id !== 'enquiry-form') return;
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  const formContainer = document.getElementById('enquiry-form-container');
+  const successContainer = document.getElementById('enquiry-success-container');
+  const summaryEl = document.getElementById('enquiry-success-summary');
+
+  if (summaryEl) summaryEl.innerHTML = formatEnquirySummary(data);
+  if (formContainer) formContainer.hidden = true;
+  if (successContainer) successContainer.hidden = false;
+});
+
+window.addEventListener('hashchange', () => renderApp({ scrollToTop: true }));
+window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
+
+renderApp();
+initCustomCursor();
