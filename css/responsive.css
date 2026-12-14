@@ -117,12 +117,28 @@
   }
 
   .hero-content {
-    padding: 110px 20px 84px;
+    padding: 96px 20px 56px;
   }
 
   .hero-box {
     max-width: 100%;
     align-items: flex-start;
+  }
+
+  .hero-box .kicker {
+    margin-bottom: 22px;
+  }
+
+  .hero-title {
+    margin-bottom: 28px;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 34px;
+  }
+
+  .hero-box .hero-cta-row {
+    gap: 14px;
   }
 
   .hero-scroll-cue {
