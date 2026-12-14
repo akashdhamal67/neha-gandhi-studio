@@ -99,9 +99,9 @@
   .hero-scrim {
     background: linear-gradient(
       to top,
-      rgba(102, 46, 36, 0.92) 0%,
-      rgba(102, 46, 36, 0.56) 48%,
-      rgba(102, 46, 36, 0) 78%
+      rgba(40, 15, 12, 0.86) 0%,
+      rgba(40, 15, 12, 0.52) 48%,
+      rgba(40, 15, 12, 0) 78%
     );
   }
 
@@ -223,6 +223,21 @@
 
   #signature-designs .design-card-media .media-slot-img {
     object-fit: cover;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(40, 15, 12, 0.45) 0%,
+        rgba(40, 15, 12, 0) 20%
+      ),
+      linear-gradient(
+        to right,
+        rgba(40, 15, 12, 0.78) 0%,
+        rgba(40, 15, 12, 0.52) 48%,
+        rgba(40, 15, 12, 0) 76%
+      );
   }
 }
 
