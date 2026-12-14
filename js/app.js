@@ -1,11 +1,13 @@
-import { getDesignBySlug } from './data/studioData.js?v=29';
-import { renderMediaSlot } from './utils/mediaSlot.js?v=29';
-import { renderHeader, renderFooter } from './components/header.js?v=29';
-import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=29';
-import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=29';
+import { getCollectionBySlug, getDesignBySlug } from './data/studioData.js?v=30';
+import { renderMediaSlot } from './utils/mediaSlot.js?v=30';
+import { renderHeader, renderFooter } from './components/header.js?v=30';
+import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=30';
+import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=30';
 
 const appRoot = document.getElementById('app');
 let pendingScrollSectionId = null;
+let lastModalTrigger = null;
+let lastDrawerTrigger = null;
 
 function parseRoute() {
   const hash = window.location.hash || '#/';
@@ -22,6 +24,26 @@ function parseRoute() {
   return { view: 'home', anchor: clean.startsWith('/') ? null : clean };
 }
 
+function updateRouteMetadata(route) {
+  const defaultTitle = 'Neha Gandhi Studio — Contemporary Indian Wear Label';
+  const defaultDesc =
+    'Neha Gandhi Studio is a contemporary Indian wear label creating refined, timeless pieces with thoughtful detailing and modern elegance.';
+  const descMeta = document.querySelector('meta[name="description"]');
+
+  if (route.view === 'collection') {
+    const col = getCollectionBySlug(route.slug);
+    document.title = `${col.title} — Neha Gandhi Studio`;
+    if (descMeta) descMeta.setAttribute('content', col.subtitle);
+  } else if (route.view === 'design') {
+    const design = getDesignBySlug(route.slug);
+    document.title = `${design.name} — Neha Gandhi Studio`;
+    if (descMeta) descMeta.setAttribute('content', `${design.name}: ${design.subtitle}`);
+  } else {
+    document.title = defaultTitle;
+    if (descMeta) descMeta.setAttribute('content', defaultDesc);
+  }
+}
+
 function renderApp({ scrollToTop = true } = {}) {
   const route = parseRoute();
   let pageHtml = '';
@@ -33,6 +55,8 @@ function renderApp({ scrollToTop = true } = {}) {
   } else {
     pageHtml = renderHomeView();
   }
+
+  updateRouteMetadata(route);
 
   appRoot.innerHTML = `
     ${renderHeader()}
@@ -157,14 +181,18 @@ function initHeroVideoPlayback() {
       video.addEventListener('loadeddata', markReady, { once: true });
       video.addEventListener('canplay', tryPlay, { once: true });
     }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && video.paused && document.contains(video)) {
-        tryPlay();
-      }
-    });
   });
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  document.querySelectorAll('.hero-media-layer video, .collection-hero-media video').forEach((video) => {
+    if (video.paused && document.contains(video)) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  });
+});
 
 /* Hover Video Playback on Collection Cards */
 function initHoverVideos() {
@@ -206,18 +234,28 @@ function updateHeaderScrollState() {
 }
 
 /* Mobile Drawer Control */
-function setDrawerOpen(isOpen) {
+function setDrawerOpen(isOpen, triggerEl = null) {
   const drawer = document.getElementById('mobile-drawer');
   const trigger = document.getElementById('mobile-menu-open');
   if (!drawer) return;
+  if (isOpen) {
+    lastDrawerTrigger = triggerEl || document.activeElement;
+  }
   drawer.classList.toggle('is-open', isOpen);
   drawer.setAttribute('aria-hidden', String(!isOpen));
   if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
   document.body.style.overflow = isOpen ? 'hidden' : '';
+
+  if (isOpen) {
+    document.getElementById('mobile-menu-close')?.focus();
+  } else if (lastDrawerTrigger && document.contains(lastDrawerTrigger)) {
+    lastDrawerTrigger.focus();
+    lastDrawerTrigger = null;
+  }
 }
 
 /* Enquiry Modal Control */
-function openEnquiryModal({ subject = 'Private Studio Appointment', enquiryType = 'Pre-Book Piece', prefillNotes = '' } = {}) {
+function openEnquiryModal({ subject = 'Private Studio Appointment', enquiryType = 'Pre-Book Piece', prefillNotes = '', triggerEl = null } = {}) {
   const modal = document.getElementById('enquiry-modal');
   const pill = document.getElementById('enquiry-subject-pill');
   const subjectInput = document.getElementById('enquiry-subject-input');
@@ -227,16 +265,18 @@ function openEnquiryModal({ subject = 'Private Studio Appointment', enquiryType 
   const successContainer = document.getElementById('enquiry-success-container');
 
   if (!modal) return;
+  lastModalTrigger = triggerEl || document.activeElement;
   if (pill) pill.textContent = subject;
   if (subjectInput) subjectInput.value = subject;
   if (typeSelect && enquiryType) typeSelect.value = enquiryType;
-  if (notesInput && prefillNotes) notesInput.value = prefillNotes;
+  if (notesInput) notesInput.value = prefillNotes || '';
   if (formContainer) formContainer.hidden = false;
   if (successContainer) successContainer.hidden = true;
 
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  document.getElementById('enquiry-modal-close')?.focus();
 }
 
 function closeEnquiryModal() {
@@ -245,6 +285,10 @@ function closeEnquiryModal() {
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  if (lastModalTrigger && document.contains(lastModalTrigger)) {
+    lastModalTrigger.focus();
+    lastModalTrigger = null;
+  }
 }
 
 /* Custom Crosshair Cursor (Desktop Fine Pointer) */
@@ -290,7 +334,7 @@ document.addEventListener('click', (e) => {
   }
 
   if (e.target.closest('#mobile-menu-open')) {
-    setDrawerOpen(true);
+    setDrawerOpen(true, e.target.closest('#mobile-menu-open'));
     return;
   }
 
@@ -303,6 +347,7 @@ document.addEventListener('click', (e) => {
     openEnquiryModal({
       subject: enquiryBtn.getAttribute('data-open-enquiry'),
       enquiryType: enquiryBtn.getAttribute('data-enquiry-type') || 'Pre-Book Piece',
+      triggerEl: enquiryBtn,
     });
     return;
   }
@@ -317,6 +362,7 @@ document.addEventListener('click', (e) => {
       subject: designName,
       enquiryType: 'Pre-Book Piece',
       prefillNotes: `Occasion: ${fit}\nSizing: ${palette}\nStyling: ${styling}`,
+      triggerEl: btn,
     });
     return;
   }
@@ -330,10 +376,14 @@ document.addEventListener('click', (e) => {
     if (design && design.gallery[idx] && frame) {
       frame.innerHTML = renderMediaSlot(design.gallery[idx], {
         alt: `${design.name} — ${design.gallery[idx].angle}`,
-        autoplayVideo: true,
+        lazy: false,
       });
-      document.querySelectorAll('.design-thumb-btn').forEach((b) => b.classList.remove('is-active'));
+      document.querySelectorAll('.design-thumb-btn').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
       thumbBtn.classList.add('is-active');
+      thumbBtn.setAttribute('aria-selected', 'true');
     }
     return;
   }
@@ -350,10 +400,14 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    closeEnquiryModal();
-    setDrawerOpen(false);
+    if (document.getElementById('enquiry-modal')?.classList.contains('is-open')) {
+      closeEnquiryModal();
+    }
+    if (document.getElementById('mobile-drawer')?.classList.contains('is-open')) {
+      setDrawerOpen(false);
+    }
   }
-  if (e.key === 'Enter' && e.target.matches('[role="button"][data-nav]')) {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-nav]')) {
     e.preventDefault();
     navigateTo(e.target.getAttribute('data-nav'));
   }

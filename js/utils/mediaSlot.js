@@ -36,7 +36,7 @@ export function renderLotusDivider() {
 /**
  * Renders brand video or photography inside an aspect-locked container.
  */
-export function renderMediaSlot(media, { alt = '', autoplayVideo = false, hoverVideo = false } = {}) {
+export function renderMediaSlot(media, { alt = '', autoplayVideo = false, hoverVideo = false, lazy = true } = {}) {
   const hasImage = Boolean(media?.imageSrc);
   const hasVideo = Boolean(media?.videoSrc);
 
@@ -73,7 +73,9 @@ export function renderMediaSlot(media, { alt = '', autoplayVideo = false, hoverV
           src="${escapeHtml(media.imageSrc)}"
           alt="${escapeHtml(alt || media.label || 'Neha Gandhi Studio contemporary Indian wear')}"
           class="media-slot-img"
-          loading="lazy"
+          loading="${lazy ? 'lazy' : 'eager'}"
+          ${lazy ? '' : 'fetchpriority="high"'}
+          decoding="async"
         />
         ${
           hoverVideo && hasVideo

@@ -5,8 +5,8 @@ import {
   getCollectionBySlug,
   getDesignBySlug,
   getDesignsByCollection,
-} from '../data/studioData.js?v=29';
-import { escapeHtml, renderMediaSlot, renderLotusDivider } from '../utils/mediaSlot.js?v=29';
+} from '../data/studioData.js?v=30';
+import { escapeHtml, renderMediaSlot, renderLotusDivider } from '../utils/mediaSlot.js?v=30';
 
 function renderDesignCard(design) {
   const leadMedia = design.gallery[0];
@@ -348,7 +348,7 @@ export function renderCollectionView(slug) {
     <main class="detail-page">
       <section class="collection-hero" aria-label="${escapeHtml(collection.title)} Collection Hero">
         <div class="collection-hero-media">
-          ${renderMediaSlot(collection.coverMedia, { alt: collection.title })}
+          ${renderMediaSlot(collection.coverMedia, { alt: collection.title, lazy: false })}
         </div>
         <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -443,7 +443,7 @@ export function renderDesignDetailView(slug) {
         <div class="design-detail-grid">
           <div class="design-gallery-col">
             <div class="design-main-frame" id="design-main-frame">
-              ${renderMediaSlot(firstFrame, { alt: `${design.name} — ${firstFrame.angle}` })}
+              ${renderMediaSlot(firstFrame, { alt: `${design.name} — ${firstFrame.angle}`, lazy: false })}
             </div>
 
             <div class="design-thumbs-row" role="tablist" aria-label="Garment angle selector">
@@ -452,12 +452,14 @@ export function renderDesignDetailView(slug) {
                   (item, index) => `
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected="${index === 0 ? 'true' : 'false'}"
                   class="design-thumb-btn ${index === 0 ? 'is-active' : ''}"
                   data-gallery-index="${index}"
                   data-design-slug="${escapeHtml(design.slug)}"
                   aria-label="View ${escapeHtml(item.angle)}"
                 >
-                  ${renderMediaSlot(item, { alt: item.angle })}
+                  ${renderMediaSlot(item, { alt: `${design.name} — ${item.angle}` })}
                   <span class="design-thumb-caption">${escapeHtml(item.angle)}</span>
                 </button>
               `
