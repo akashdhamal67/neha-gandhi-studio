@@ -47,6 +47,8 @@
 }
 
 .brand-lockup {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -54,7 +56,12 @@
   text-decoration: none;
   color: inherit;
   cursor: pointer;
+  pointer-events: auto;
   touch-action: manipulation;
+}
+
+.brand-lockup > * {
+  pointer-events: none;
 }
 
 .brand-lockup-img {
@@ -1166,8 +1173,13 @@ a.appointment-box-value:hover {
   text-decoration: none;
   color: inherit;
   cursor: pointer;
+  pointer-events: auto;
   touch-action: manipulation;
   flex-shrink: 0;
+}
+
+.footer-logo-link > * {
+  pointer-events: none;
 }
 
 .footer-logo-img {

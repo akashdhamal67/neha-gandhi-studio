@@ -1,8 +1,8 @@
-import { getCollectionBySlug, getDesignBySlug } from './data/studioData.js?v=30';
-import { renderMediaSlot } from './utils/mediaSlot.js?v=30';
-import { renderHeader, renderFooter } from './components/header.js?v=30';
-import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=30';
-import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=30';
+import { getCollectionBySlug, getDesignBySlug } from './data/studioData.js?v=31';
+import { renderMediaSlot } from './utils/mediaSlot.js?v=31';
+import { renderHeader, renderFooter } from './components/header.js?v=31';
+import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=31';
+import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=31';
 
 const appRoot = document.getElementById('app');
 let pendingScrollSectionId = null;
@@ -69,10 +69,10 @@ function renderApp({ scrollToTop = true } = {}) {
   pendingScrollSectionId = null;
 
   if (targetSectionId && route.view === 'home') {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
     requestAnimationFrame(() => scrollToSection(targetSectionId));
   } else if (scrollToTop) {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }
 
   initRevealObserver();
@@ -86,10 +86,13 @@ function navigateTo(path) {
   const current = parseRoute();
 
   if (normalized === '/' && current.view === 'home') {
+    closeEnquiryModal({ restoreFocus: false });
     if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '#home') {
       history.replaceState(null, '', '#/');
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     return;
   }
 
@@ -234,7 +237,7 @@ function updateHeaderScrollState() {
 }
 
 /* Mobile Drawer Control */
-function setDrawerOpen(isOpen, triggerEl = null) {
+function setDrawerOpen(isOpen, triggerEl = null, { restoreFocus = true } = {}) {
   const drawer = document.getElementById('mobile-drawer');
   const trigger = document.getElementById('mobile-menu-open');
   if (!drawer) return;
@@ -247,9 +250,11 @@ function setDrawerOpen(isOpen, triggerEl = null) {
   document.body.style.overflow = isOpen ? 'hidden' : '';
 
   if (isOpen) {
-    document.getElementById('mobile-menu-close')?.focus();
-  } else if (lastDrawerTrigger && document.contains(lastDrawerTrigger)) {
-    lastDrawerTrigger.focus();
+    document.getElementById('mobile-menu-close')?.focus({ preventScroll: true });
+  } else {
+    if (restoreFocus && lastDrawerTrigger && document.contains(lastDrawerTrigger)) {
+      lastDrawerTrigger.focus({ preventScroll: true });
+    }
     lastDrawerTrigger = null;
   }
 }
@@ -276,19 +281,19 @@ function openEnquiryModal({ subject = 'Private Studio Appointment', enquiryType 
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  document.getElementById('enquiry-modal-close')?.focus();
+  document.getElementById('enquiry-modal-close')?.focus({ preventScroll: true });
 }
 
-function closeEnquiryModal() {
+function closeEnquiryModal({ restoreFocus = true } = {}) {
   const modal = document.getElementById('enquiry-modal');
   if (!modal) return;
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-  if (lastModalTrigger && document.contains(lastModalTrigger)) {
-    lastModalTrigger.focus();
-    lastModalTrigger = null;
+  if (restoreFocus && lastModalTrigger && document.contains(lastModalTrigger)) {
+    lastModalTrigger.focus({ preventScroll: true });
   }
+  lastModalTrigger = null;
 }
 
 /* Custom Crosshair Cursor (Desktop Fine Pointer) */
@@ -320,7 +325,7 @@ document.addEventListener('click', (e) => {
   const navEl = e.target.closest('[data-nav]');
   if (navEl) {
     e.preventDefault();
-    setDrawerOpen(false);
+    setDrawerOpen(false, null, { restoreFocus: false });
     navigateTo(navEl.getAttribute('data-nav'));
     return;
   }
@@ -328,7 +333,7 @@ document.addEventListener('click', (e) => {
   const scrollEl = e.target.closest('[data-scroll]');
   if (scrollEl) {
     e.preventDefault();
-    setDrawerOpen(false);
+    setDrawerOpen(false, null, { restoreFocus: false });
     scrollToSection(scrollEl.getAttribute('data-scroll'));
     return;
   }
