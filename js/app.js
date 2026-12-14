@@ -1,10 +1,11 @@
-import { getDesignBySlug } from './data/studioData.js?v=28';
-import { renderMediaSlot } from './utils/mediaSlot.js?v=28';
-import { renderHeader, renderFooter } from './components/header.js?v=28';
-import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=28';
-import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=28';
+import { getDesignBySlug } from './data/studioData.js?v=29';
+import { renderMediaSlot } from './utils/mediaSlot.js?v=29';
+import { renderHeader, renderFooter } from './components/header.js?v=29';
+import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=29';
+import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=29';
 
 const appRoot = document.getElementById('app');
+let pendingScrollSectionId = null;
 
 function parseRoute() {
   const hash = window.location.hash || '#/';
@@ -40,10 +41,14 @@ function renderApp({ scrollToTop = true } = {}) {
     ${renderEnquiryModal()}
   `;
 
-  if (scrollToTop && !route.anchor) {
+  const targetSectionId = pendingScrollSectionId || route.anchor;
+  pendingScrollSectionId = null;
+
+  if (targetSectionId && route.view === 'home') {
     window.scrollTo({ top: 0, behavior: 'instant' });
-  } else if (route.anchor) {
-    setTimeout(() => scrollToSection(route.anchor), 60);
+    requestAnimationFrame(() => scrollToSection(targetSectionId));
+  } else if (scrollToTop) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   initRevealObserver();
@@ -79,15 +84,8 @@ function scrollToSection(sectionId) {
   }
 
   if (route.view !== 'home') {
-    window.location.hash = `#/${sectionId ? '' : ''}`;
-    setTimeout(() => {
-      const target = document.getElementById(sectionId);
-      if (target) {
-        const headerH = document.getElementById('studio-header')?.offsetHeight || 80;
-        const top = target.getBoundingClientRect().top + window.scrollY - headerH;
-        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-      }
-    }, 80);
+    pendingScrollSectionId = sectionId;
+    window.location.hash = '#/';
     return;
   }
 

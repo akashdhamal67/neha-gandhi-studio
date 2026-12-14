@@ -132,6 +132,34 @@
     padding: 72px 20px;
   }
 
+  .mobile-drawer-links {
+    gap: 12px;
+  }
+
+  .mobile-drawer-link {
+    font-size: clamp(1.25rem, 5vw, 1.55rem);
+    padding-bottom: 8px;
+  }
+
+  .purpose-vision-grid {
+    gap: 24px;
+  }
+
+  .pv-card {
+    padding: 28px 22px;
+  }
+
+  .usp-visual-banner {
+    padding: 20px;
+    gap: 24px;
+  }
+
+  .occasions-band {
+    margin-top: 40px;
+    padding-top: 32px;
+    gap: 28px;
+  }
+
   .section-header-row {
     flex-direction: column;
     align-items: flex-start;
@@ -162,6 +190,17 @@
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-links {
+    gap: 8px 22px;
+  }
+
+  .footer-links .nav-link,
+  .footer-links .btn-editorial-ghost {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 
@@ -298,6 +337,11 @@
   .media-slot-img,
   .hero-media-layer .media-slot-video,
   .btn-editorial,
+  .design-action-link,
+  .design-action-link::after,
+  .design-action-arrow,
+  .collection-card-cta,
+  .back-link,
   .mobile-drawer {
     transition: none !important;
   }

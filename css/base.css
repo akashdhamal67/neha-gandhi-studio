@@ -173,13 +173,18 @@ i {
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.3s var(--ease-luxury), color 0.3s var(--ease-luxury),
-    border-color 0.3s var(--ease-luxury);
+  transition: background-color 0.35s var(--ease-luxury), color 0.35s var(--ease-luxury),
+    border-color 0.35s var(--ease-luxury), transform 0.3s var(--ease-luxury);
 }
 
 .btn-editorial:hover {
   background-color: var(--btn-secondary-border);
   color: var(--section-bg);
+  transform: translateY(-1px);
+}
+
+.btn-editorial:active {
+  transform: translateY(0);
 }
 
 .section-maroon .btn-editorial:hover {
@@ -242,7 +247,7 @@ i {
 /* Scroll Reveal Animations */
 .reveal-target [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(14px);
   transition: opacity var(--duration-slow) var(--ease-luxury),
     transform var(--duration-slow) var(--ease-luxury);
 }
