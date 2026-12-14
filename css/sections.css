@@ -857,20 +857,24 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 38px;
   padding: 9px 16px;
   border: 1px solid var(--pink);
   background-color: rgba(238, 240, 225, 0.07);
   font-size: 0.78rem;
+  line-height: 1.25;
   letter-spacing: 0.08em;
   color: var(--ivory-bright);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.occasion-pill:hover {
+  background-color: rgba(238, 240, 225, 0.14);
+  border-color: var(--pink);
 }
 
 .keyword-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 15px;
-  background-color: var(--pink);
-  color: var(--maroon-deep);
+  color: #FFFFFF;
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.2em;

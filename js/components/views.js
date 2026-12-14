@@ -5,8 +5,8 @@ import {
   getCollectionBySlug,
   getDesignBySlug,
   getDesignsByCollection,
-} from '../data/studioData.js?v=32';
-import { escapeHtml, renderMediaSlot, renderLotusDivider } from '../utils/mediaSlot.js?v=32';
+} from '../data/studioData.js?v=39';
+import { escapeHtml, renderMediaSlot, renderLotusDivider } from '../utils/mediaSlot.js?v=39';
 
 function renderDesignCard(design) {
   const leadMedia = design.gallery[0];
@@ -254,7 +254,7 @@ export function renderHomeView() {
             <div>
               <span class="kicker kicker-accent">Brand Attributes</span>
               <div class="occasions-pills">
-                ${brandKeywords.map((kw) => `<span class="keyword-pill">${escapeHtml(kw)}</span>`).join('')}
+                ${brandKeywords.map((kw) => `<span class="occasion-pill keyword-pill">${escapeHtml(kw)}</span>`).join('')}
               </div>
             </div>
           </div>

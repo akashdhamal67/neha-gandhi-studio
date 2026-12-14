@@ -1,4 +1,4 @@
-import { escapeHtml } from '../utils/mediaSlot.js?v=32';
+import { escapeHtml } from '../utils/mediaSlot.js?v=39';
 
 export function renderEnquiryModal() {
   return `
