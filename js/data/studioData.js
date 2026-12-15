@@ -21,8 +21,8 @@ export const STUDIO_INFO = {
     media: {
       code: 'HERO-01',
       label: 'Neha Gandhi Studio Campaign Film',
-      videoSrc: './assets/hero/hero-campaign.mp4?v=47',
-      mobileVideoSrc: './assets/hero/hero-campaign-mobile.mp4?v=43',
+      videoSrc: './assets/hero/hero-campaign.mp4?v=48',
+      mobileVideoSrc: null,
     },
   },
 

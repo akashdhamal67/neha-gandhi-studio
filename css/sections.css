@@ -339,7 +339,7 @@
   justify-content: center;
   padding: 140px var(--gutter-desktop) 120px;
   overflow: hidden;
-  background-color: var(--maroon-deep);
+  background-color: #3b2a22;
 }
 
 .hero-section::before {
@@ -350,10 +350,10 @@
   pointer-events: none;
   background: linear-gradient(
     to right,
-    rgba(50, 20, 16, 0.85) 0%,
-    rgba(50, 20, 16, 0.65) 35%,
-    rgba(50, 20, 16, 0.25) 60%,
-    rgba(50, 20, 16, 0) 80%
+    rgba(59, 42, 34, 0.94) 0%,
+    rgba(59, 42, 34, 0.78) 36%,
+    rgba(59, 42, 34, 0.32) 60%,
+    rgba(59, 42, 34, 0) 80%
   );
 }
 
@@ -365,17 +365,46 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: var(--maroon-deep);
+  background-color: #3b2a22;
+}
+
+.hero-media-layer .media-slot {
+  background-color: #3b2a22;
 }
 
 .hero-media-layer .media-slot-video {
-  width: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: right center;
+  object-fit: contain;
+  object-position: center center;
   transform: none;
   transform-origin: center center;
   opacity: 1;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 10%,
+    #000000 22%,
+    #000000 78%,
+    rgba(0, 0, 0, 0.55) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 10%,
+    #000000 22%,
+    #000000 78%,
+    rgba(0, 0, 0, 0.55) 90%,
+    transparent 100%
+  );
 }
 
 .hero-scrim {
