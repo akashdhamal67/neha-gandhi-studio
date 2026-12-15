@@ -107,9 +107,9 @@
   }
 
   .hero-media-layer .media-slot-video {
-    object-position: 73% 18%;
-    transform: scale(1.12);
-    transform-origin: 68% 12%;
+    object-position: center center;
+    transform: none;
+    transform-origin: center center;
   }
 
   .hero-section {
