@@ -5,7 +5,7 @@ import {
   getCollectionBySlug,
   getDesignBySlug,
   getDesignsByCollection,
-} from '../data/studioData.js?v=45';
+} from '../data/studioData.js?v=46';
 import { escapeHtml, renderMediaSlot, renderLotusDivider } from '../utils/mediaSlot.js?v=43';
 
 function renderDesignCard(design) {
