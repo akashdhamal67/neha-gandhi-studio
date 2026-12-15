@@ -1,4 +1,4 @@
-import { STUDIO_INFO } from '../data/studioData.js?v=48';
+import { STUDIO_INFO } from '../data/studioData.js?v=49';
 import { escapeHtml } from '../utils/mediaSlot.js?v=43';
 
 export function renderHeader() {

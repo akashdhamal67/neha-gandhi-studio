@@ -630,9 +630,32 @@
 }
 
 /* 3. OUR PURPOSE & OUR VISION (Page 3) */
-#purpose-vision.pattern-paisley {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23EEF0E1' stroke-opacity='0.025' stroke-width='1'%3E%3Cpath d='M48 34c18 0 28 16 24 34-4 18-24 24-34 14-8-8-6-22 4-28 7-4 15 0 15 7 0 6-6 9-10 6'/%3E%3Cpath d='M132 108c18 0 28 16 24 34-4 18-24 24-34 14-8-8-6-22 4-28 7-4 15 0 15 7 0 6-6 9-10 6'/%3E%3Ccircle cx='50' cy='28' r='1.8' fill='%23EEF0E1' fill-opacity='0.03' stroke='none'/%3E%3Ccircle cx='134' cy='102' r='1.8' fill='%23EEF0E1' fill-opacity='0.03' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 180px 180px;
+#purpose-vision {
+  position: relative;
+  overflow: hidden;
+  background-image: url('../assets/studio/purpose-vision-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#purpose-vision::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(60, 20, 15, 0.78) 0%,
+    rgba(60, 20, 15, 0.68) 50%,
+    rgba(60, 20, 15, 0.80) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+#purpose-vision .editorial-inner {
+  position: relative;
+  z-index: 1;
 }
 
 #purpose-vision .kicker {
