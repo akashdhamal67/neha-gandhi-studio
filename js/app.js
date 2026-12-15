@@ -1,8 +1,8 @@
-import { getCollectionBySlug, getDesignBySlug } from './data/studioData.js?v=42';
-import { renderMediaSlot } from './utils/mediaSlot.js?v=42';
-import { renderHeader, renderFooter } from './components/header.js?v=42';
-import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=42';
-import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=42';
+import { getCollectionBySlug, getDesignBySlug } from './data/studioData.js?v=43';
+import { renderMediaSlot } from './utils/mediaSlot.js?v=43';
+import { renderHeader, renderFooter } from './components/header.js?v=43';
+import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=43';
+import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=43';
 
 const appRoot = document.getElementById('app');
 let pendingScrollSectionId = null;
