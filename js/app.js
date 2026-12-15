@@ -1,8 +1,8 @@
-import { getCollectionBySlug, getDesignBySlug } from './data/studioData.js?v=41';
-import { renderMediaSlot } from './utils/mediaSlot.js?v=41';
-import { renderHeader, renderFooter } from './components/header.js?v=41';
-import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=41';
-import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=41';
+import { getCollectionBySlug, getDesignBySlug } from './data/studioData.js?v=42';
+import { renderMediaSlot } from './utils/mediaSlot.js?v=42';
+import { renderHeader, renderFooter } from './components/header.js?v=42';
+import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=42';
+import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=42';
 
 const appRoot = document.getElementById('app');
 let pendingScrollSectionId = null;
@@ -434,6 +434,26 @@ document.addEventListener('submit', (e) => {
 
 window.addEventListener('hashchange', () => renderApp({ scrollToTop: true }));
 window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
+
+if (typeof window.matchMedia === 'function') {
+  const mobileVideoMq = window.matchMedia('(max-width: 768px)');
+  const syncResponsiveVideos = (matchesMobile) => {
+    document.querySelectorAll('.media-slot-video[data-desktop-src][data-mobile-src]').forEach((videoEl) => {
+      const targetSrc = matchesMobile
+        ? videoEl.getAttribute('data-mobile-src')
+        : videoEl.getAttribute('data-desktop-src');
+      if (targetSrc && videoEl.getAttribute('src') !== targetSrc) {
+        videoEl.setAttribute('src', targetSrc);
+        videoEl.load();
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    });
+  };
+  mobileVideoMq.addEventListener('change', (evt) => syncResponsiveVideos(evt.matches));
+}
 
 renderApp();
 initCustomCursor();

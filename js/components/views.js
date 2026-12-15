@@ -5,8 +5,8 @@ import {
   getCollectionBySlug,
   getDesignBySlug,
   getDesignsByCollection,
-} from '../data/studioData.js?v=41';
-import { escapeHtml, renderMediaSlot, renderLotusDivider } from '../utils/mediaSlot.js?v=41';
+} from '../data/studioData.js?v=42';
+import { escapeHtml, renderMediaSlot, renderLotusDivider } from '../utils/mediaSlot.js?v=42';
 
 function renderDesignCard(design) {
   const leadMedia = design.gallery[0];

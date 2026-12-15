@@ -1,5 +1,5 @@
-import { STUDIO_INFO } from '../data/studioData.js?v=41';
-import { escapeHtml } from '../utils/mediaSlot.js?v=41';
+import { STUDIO_INFO } from '../data/studioData.js?v=42';
+import { escapeHtml } from '../utils/mediaSlot.js?v=42';
 
 export function renderHeader() {
   const crestMarkup = STUDIO_INFO.logoSrc

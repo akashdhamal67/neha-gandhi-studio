@@ -41,17 +41,22 @@ export function renderMediaSlot(media, { alt = '', autoplayVideo = false, hoverV
   const hasVideo = Boolean(media?.videoSrc);
 
   if (hasVideo && autoplayVideo) {
-    const directSrcAttr = !media.mobileVideoSrc ? `src="${escapeHtml(media.videoSrc)}"` : '';
-    const sourcesMarkup = media.mobileVideoSrc
-      ? `<source media="(max-width: 768px)" src="${escapeHtml(media.mobileVideoSrc)}" type="video/mp4" />
-         <source src="${escapeHtml(media.videoSrc)}" type="video/mp4" />`
+    const isMobileViewport =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(max-width: 768px)').matches;
+    const activeSrc =
+      media.mobileVideoSrc && isMobileViewport ? media.mobileVideoSrc : media.videoSrc;
+    const responsiveAttrs = media.mobileVideoSrc
+      ? `data-desktop-src="${escapeHtml(media.videoSrc)}" data-mobile-src="${escapeHtml(media.mobileVideoSrc)}"`
       : '';
 
     return `
       <div class="media-slot">
         <video
           class="media-slot-video"
-          ${directSrcAttr}
+          src="${escapeHtml(activeSrc)}"
+          ${responsiveAttrs}
           autoplay
           muted
           loop
@@ -59,9 +64,7 @@ export function renderMediaSlot(media, { alt = '', autoplayVideo = false, hoverV
           preload="auto"
           ${hasImage ? `poster="${escapeHtml(media.imageSrc)}"` : ''}
           aria-label="${escapeHtml(alt || media.label || 'Neha Gandhi Studio campaign film')}"
-        >
-          ${sourcesMarkup}
-        </video>
+        ></video>
       </div>
     `;
   }
