@@ -1207,6 +1207,18 @@
 }
 
 /* 7. APPOINTMENTS & ASPIRATION (Page 8) */
+#appointments {
+  position: relative;
+  background-image:
+    linear-gradient(
+      rgba(92, 34, 30, 0.74),
+      rgba(92, 34, 30, 0.82)
+    ),
+    url('../assets/designs/ngs-03-flair.jpg');
+  background-size: cover;
+  background-position: center 25%;
+}
+
 .appointments-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
