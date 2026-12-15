@@ -557,7 +557,7 @@
 
 .studio-portrait-frame .media-slot-img {
   object-fit: cover;
-  object-position: 41% 16%;
+  object-position: center 20%;
 }
 
 .studio-copy-col {
@@ -737,14 +737,16 @@
 }
 
 .usp-visual-media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 5;
   width: 100%;
+  max-width: 440px;
+  justify-self: center;
   border: 1px solid var(--section-border);
 }
 
 .usp-visual-media .media-slot-img {
   object-fit: cover;
-  object-position: center 54%;
+  object-position: center center;
 }
 
 /* 5. OCCASIONS & CURATED COLLECTIONS + BRAND KEYWORDS (Page 6) */
@@ -943,6 +945,10 @@
   border: 1px solid var(--section-border);
   overflow: hidden;
   cursor: pointer;
+}
+
+.design-card-media .media-slot-img {
+  object-position: center 35%;
 }
 
 .design-card:hover .media-slot-img {

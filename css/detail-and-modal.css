@@ -26,6 +26,10 @@
   z-index: 1;
 }
 
+.collection-hero-media .media-slot-img {
+  object-position: center 22%;
+}
+
 .collection-hero-overlay {
   position: relative;
   z-index: 4;
@@ -164,6 +168,10 @@
   aspect-ratio: 3 / 4;
   width: 100%;
   border: 1.5px solid var(--pink);
+}
+
+.design-main-frame .media-slot-img {
+  object-position: center 35%;
 }
 
 .design-thumbs-row {
