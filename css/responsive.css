@@ -103,8 +103,11 @@
   }
 
   .studio-header {
-    position: relative;
-    background: #2a1c19;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: transparent;
     z-index: 10;
   }
 
@@ -112,7 +115,8 @@
     position: relative;
     margin: 0;
     padding: 0;
-    height: calc(100svh - 62px);
+    height: 100vh;
+    height: 100svh;
     min-height: 560px;
     overflow: hidden;
     display: flex;
