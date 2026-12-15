@@ -168,15 +168,25 @@
     gap: 12px;
   }
 
-  .hero-title {
-    font-size: clamp(2.2rem, 9.5vw, 3rem);
-    line-height: 1.04;
+  .hero-box .kicker {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    line-height: 1.6;
   }
 
+  .hero-title {
+    font-size: clamp(2.4rem, 10vw, 3.1rem);
+    line-height: 1.02;
+    margin-bottom: 14px;
+  }
+
+  .hero-subtitle,
   .hero-lead {
-    font-size: 0.95rem;
+    font-size: 1.02rem;
     line-height: 1.55;
+    font-style: italic;
     max-width: 100%;
+    margin-bottom: 24px;
   }
 
   .hero-section {
