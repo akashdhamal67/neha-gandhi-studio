@@ -464,6 +464,10 @@
   pointer-events: none;
 }
 
+.design-main-frame {
+  overflow: hidden;
+}
+
 .design-main-video,
 .design-main-video-iframe {
   width: 100%;
@@ -473,9 +477,4 @@
   object-fit: cover;
   object-position: center;
   background-color: transparent;
-}
-
-.design-main-video-iframe {
-  transform: scale(1.36);
-  transform-origin: center;
 }
