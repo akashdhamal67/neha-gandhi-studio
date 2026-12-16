@@ -762,6 +762,63 @@ export const DESIGNS = [
       priceDisplay: 'Limited Collection · Enquire for Availability',
     },
   },
+  {
+    slug: 'design-slot-11',
+    video: 'https://drive.google.com/file/d/1WNHLFLVXEKbMiijwmaSEsgc093UJG-sa/preview',
+    collectionSlug: 'weddings-celebrations',
+    collectionName: 'Weddings & Destination Celebrations',
+    name: 'Blush Pink Embroidered Lehenga Set',
+    subtitle: 'Soft blush lehenga with pastel floral handwork and a scalloped choli',
+    category: 'Weddings & Destination Celebrations',
+    craftSummary: 'Pastel sequin & floral embroidery, scalloped choli & sheer dupatta',
+    story:
+      'Crafted for romantic daytime ceremonies and destination receptions, pairing delicate pastel embroidery with an effortlessly fluid silhouette.',
+    availabilityNote: 'Limited Collection · Pre-Book / Enquire',
+    customisationOptions: {
+      occasions: ['Weddings', 'Destination weddings', 'Daytime celebrations'],
+      sizing: ['Standard Size Consultation', 'Individual Fitting Appointment'],
+      notes: ['Original Studio Palette', 'Styling & Drape Consultation'],
+    },
+    gallery: [
+      {
+        angle: 'Front View',
+        code: 'NGS-11-A',
+        label: 'Blush Pink Embroidered Lehenga Set front silhouette',
+        imageSrc: './assets/designs/ngs-11-front.jpg?v=40',
+      },
+      {
+        angle: 'Bodice Detail',
+        code: 'NGS-11-B',
+        label: 'Blush Pink Embroidered Lehenga Set bodice detail',
+        imageSrc: './assets/designs/ngs-11-bodice.jpg?v=40',
+      },
+      {
+        angle: 'Dupatta Drape',
+        code: 'NGS-11-C',
+        label: 'Blush Pink Embroidered Lehenga Set dupatta drape',
+        imageSrc: './assets/designs/ngs-11-dupatta.jpg?v=40',
+      },
+      {
+        angle: 'Back View',
+        code: 'NGS-11-D',
+        label: 'Blush Pink Embroidered Lehenga Set back view',
+        imageSrc: './assets/designs/ngs-11-back.jpg?v=40',
+      },
+      {
+        angle: 'Flair Detail',
+        code: 'NGS-11-E',
+        label: 'Blush Pink Embroidered Lehenga Set flair detail',
+        imageSrc: './assets/designs/ngs-11-flair.jpg?v=40',
+      },
+    ],
+    commerce: {
+      availabilityMode: 'pre-book-enquiry',
+      cartEnabled: false,
+      sku: null,
+      priceInr: null,
+      priceDisplay: 'Limited Collection · Enquire for Availability',
+    },
+  },
 ];
 
 export function getCollectionBySlug(slug) {
