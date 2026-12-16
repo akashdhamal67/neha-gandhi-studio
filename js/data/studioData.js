@@ -819,6 +819,63 @@ export const DESIGNS = [
       priceDisplay: 'Limited Collection · Enquire for Availability',
     },
   },
+  {
+    slug: 'design-slot-12',
+    video: 'https://drive.google.com/file/d/1D795LUqH0hflVP9fzjzoXGqlu9S-RtZJ/preview',
+    collectionSlug: 'festive-cultural',
+    collectionName: 'Festive & Cultural Edit',
+    name: 'Rust Vermilion Embroidered Kurta Set',
+    subtitle: 'Full-sleeve vermilion kurta with floral embroidery and scalloped dupatta',
+    category: 'Festive Celebrations & Special Dinners',
+    craftSummary: 'Floral vine embroidery, scalloped hemline & tailored straight trousers',
+    story:
+      'A refined festive silhouette in rich vermilion, balancing classic full-sleeve tailoring with intricate floral handwork and fluid movement.',
+    availabilityNote: 'Limited Collection · Pre-Book / Enquire',
+    customisationOptions: {
+      occasions: ['Festive celebrations', 'Intimate ceremonies', 'Special dinners'],
+      sizing: ['Standard Size Consultation', 'Individual Fitting Appointment'],
+      notes: ['Original Studio Palette', 'Styling & Drape Consultation'],
+    },
+    gallery: [
+      {
+        angle: 'Front View',
+        code: 'NGS-12-A',
+        label: 'Rust Vermilion Embroidered Kurta Set front silhouette',
+        imageSrc: './assets/designs/ngs-12-front.jpg?v=40',
+      },
+      {
+        angle: 'Dupatta Drape',
+        code: 'NGS-12-B',
+        label: 'Rust Vermilion Embroidered Kurta Set dupatta drape',
+        imageSrc: './assets/designs/ngs-12-dupatta.jpg?v=40',
+      },
+      {
+        angle: 'Side Profile',
+        code: 'NGS-12-C',
+        label: 'Rust Vermilion Embroidered Kurta Set side profile',
+        imageSrc: './assets/designs/ngs-12-side.jpg?v=40',
+      },
+      {
+        angle: 'Back View',
+        code: 'NGS-12-D',
+        label: 'Rust Vermilion Embroidered Kurta Set back view',
+        imageSrc: './assets/designs/ngs-12-back.jpg?v=40',
+      },
+      {
+        angle: 'Flair Detail',
+        code: 'NGS-12-E',
+        label: 'Rust Vermilion Embroidered Kurta Set flair detail',
+        imageSrc: './assets/designs/ngs-12-flair.jpg?v=40',
+      },
+    ],
+    commerce: {
+      availabilityMode: 'pre-book-enquiry',
+      cartEnabled: false,
+      sku: null,
+      priceInr: null,
+      priceDisplay: 'Limited Collection · Enquire for Availability',
+    },
+  },
 ];
 
 export function getCollectionBySlug(slug) {
