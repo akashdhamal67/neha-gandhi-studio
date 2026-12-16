@@ -421,6 +421,10 @@ document.addEventListener('click', (e) => {
         video.playsInline = true;
         video.preload = 'metadata';
         if (posterSrc) video.poster = posterSrc;
+        video.addEventListener('ended', () => {
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        });
         const source = document.createElement('source');
         source.src = design.video;
         source.type = 'video/mp4';
