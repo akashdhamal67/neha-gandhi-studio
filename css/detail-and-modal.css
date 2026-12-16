@@ -468,6 +468,14 @@
   overflow: hidden;
 }
 
+.design-main-frame:has(.design-main-video-iframe, .design-main-video) {
+  aspect-ratio: 9 / 16;
+  max-height: 760px;
+  width: 100%;
+  max-width: 428px;
+  margin-inline: auto;
+}
+
 .design-main-video,
 .design-main-video-iframe {
   width: 100%;
