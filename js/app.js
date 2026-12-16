@@ -150,7 +150,7 @@ function initRevealObserver() {
 
 /* Hero Autoplay Video with Smooth Reveal & Blocked-Autoplay Fallback */
 function initHeroVideoPlayback() {
-  const videos = document.querySelectorAll('.hero-media-layer video, .collection-hero-media video');
+  const videos = document.querySelectorAll('.hero-media-layer video, .collection-hero-media video, .design-main-video');
   if (!videos.length) return;
 
   videos.forEach((video) => {
@@ -189,8 +189,8 @@ function initHeroVideoPlayback() {
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
-  document.querySelectorAll('.hero-media-layer video, .collection-hero-media video').forEach((video) => {
-    if (video.paused && document.contains(video)) {
+  document.querySelectorAll('.hero-media-layer video, .collection-hero-media video, .design-main-video').forEach((video) => {
+    if (video.paused && !video.hidden && document.contains(video)) {
       video.muted = true;
       video.play().catch(() => {});
     }
@@ -379,9 +379,19 @@ document.addEventListener('click', (e) => {
     const design = getDesignBySlug(slug);
     const frame = document.getElementById('design-main-frame');
     if (design && design.gallery[idx] && frame) {
-      const existingVideo = frame.querySelector('video');
-      if (existingVideo) existingVideo.pause();
-      frame.innerHTML = renderMediaSlot(design.gallery[idx], {
+      const existingVideo = frame.querySelector('.design-main-video, .design-main-video-iframe');
+      if (existingVideo) {
+        if (existingVideo.tagName === 'VIDEO') existingVideo.pause();
+        existingVideo.hidden = true;
+      }
+      let angleWrap = frame.querySelector('.design-main-angle-wrap');
+      if (!angleWrap) {
+        angleWrap = document.createElement('div');
+        angleWrap.className = 'design-main-angle-wrap';
+        frame.appendChild(angleWrap);
+      }
+      angleWrap.hidden = false;
+      angleWrap.innerHTML = renderMediaSlot(design.gallery[idx], {
         alt: `${design.name} — ${design.gallery[idx].angle}`,
         lazy: false,
       });
@@ -401,35 +411,44 @@ document.addEventListener('click', (e) => {
     const design = getDesignBySlug(slug);
     const frame = document.getElementById('design-main-frame');
     if (design && design.video && frame) {
-      const posterSrc = design.gallery[0]?.imageSrc || '';
-      const isDriveEmbed = design.video.includes('drive.google.com');
-      if (isDriveEmbed) {
-        const iframe = document.createElement('iframe');
-        iframe.className = 'design-main-video-iframe';
-        iframe.src = `${design.video}?autoplay=1&mute=1`;
-        iframe.title = `${design.name} video`;
-        iframe.allow = 'autoplay; fullscreen';
-        iframe.allowFullscreen = true;
-        frame.replaceChildren(iframe);
+      const angleWrap = frame.querySelector('.design-main-angle-wrap');
+      if (angleWrap) angleWrap.hidden = true;
+      const existingVideo = frame.querySelector('.design-main-video, .design-main-video-iframe');
+      if (existingVideo) {
+        existingVideo.hidden = false;
+        if (existingVideo.tagName === 'VIDEO') {
+          existingVideo.muted = true;
+          existingVideo.play().catch(() => {});
+        }
       } else {
-        const video = document.createElement('video');
-        video.className = 'design-main-video';
-        video.autoplay = true;
-        video.muted = true;
-        video.loop = true;
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = 'metadata';
-        if (posterSrc) video.poster = posterSrc;
-        video.addEventListener('ended', () => {
-          video.currentTime = 0;
+        const posterSrc = design.gallery[0]?.imageSrc || '';
+        const isDriveEmbed = design.video.includes('drive.google.com');
+        if (isDriveEmbed) {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'design-main-video-iframe';
+          iframe.src = `${design.video}?autoplay=1&mute=1`;
+          iframe.title = `${design.name} video`;
+          iframe.allow = 'autoplay; fullscreen';
+          iframe.allowFullscreen = true;
+          frame.replaceChildren(iframe);
+        } else {
+          const video = document.createElement('video');
+          video.className = 'design-main-video';
+          video.autoplay = true;
+          video.muted = true;
+          video.defaultMuted = true;
+          video.loop = true;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = 'auto';
+          if (posterSrc) video.poster = posterSrc;
+          const source = document.createElement('source');
+          source.src = design.video;
+          source.type = 'video/mp4';
+          video.appendChild(source);
+          frame.replaceChildren(video);
           video.play().catch(() => {});
-        });
-        const source = document.createElement('source');
-        source.src = design.video;
-        source.type = 'video/mp4';
-        video.appendChild(source);
-        frame.replaceChildren(video);
+        }
       }
       document.querySelectorAll('.design-thumb-btn').forEach((b) => {
         b.classList.remove('is-active');

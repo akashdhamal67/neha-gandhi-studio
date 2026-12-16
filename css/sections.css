@@ -443,6 +443,15 @@
   gap: 0;
 }
 
+@media (min-width: 1024px) {
+  .hero-content {
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: clamp(20px, 3.5vw, 56px);
+    text-align: left;
+  }
+}
+
 .hero-box .kicker {
   color: #FFFFFF;
   opacity: 1;

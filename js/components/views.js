@@ -447,7 +447,7 @@ export function renderDesignDetailView(slug) {
                 design.video
                   ? design.video.includes('drive.google.com')
                     ? `<iframe class="design-main-video-iframe" src="${escapeHtml(design.video)}?autoplay=1&mute=1" title="${escapeHtml(design.name)} video" allow="autoplay; fullscreen" allowfullscreen></iframe>`
-                    : `<video class="design-main-video" autoplay muted loop playsinline controls preload="metadata" poster="${escapeHtml(firstFrame.imageSrc)}"><source src="${escapeHtml(design.video)}" type="video/mp4"></video>`
+                    : `<video class="design-main-video" autoplay muted loop playsinline controls preload="auto" poster="${escapeHtml(firstFrame.imageSrc)}"><source src="${escapeHtml(design.video)}" type="video/mp4"></video>`
                   : renderMediaSlot(firstFrame, { alt: `${design.name} — ${firstFrame.angle}`, lazy: false })
               }
             </div>
