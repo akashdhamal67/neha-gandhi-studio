@@ -416,6 +416,7 @@ document.addEventListener('click', (e) => {
         video.className = 'design-main-video';
         video.controls = true;
         video.playsInline = true;
+        video.preload = 'metadata';
         if (posterSrc) video.poster = posterSrc;
         const source = document.createElement('source');
         source.src = design.video;

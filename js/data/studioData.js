@@ -369,6 +369,7 @@ export const DESIGNS = [
   {
     id: 'ngs-04',
     slug: 'design-slot-04',
+    video: '',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Plum Zari Lehenga Set',
@@ -426,6 +427,7 @@ export const DESIGNS = [
   {
     id: 'ngs-05',
     slug: 'design-slot-05',
+    video: '',
     collectionSlug: 'cocktail-evening',
     collectionName: 'Cocktail & Special Dinners',
     name: 'Architectural Cape Ensemble',
