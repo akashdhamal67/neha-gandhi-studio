@@ -648,6 +648,63 @@ export const DESIGNS = [
       priceDisplay: 'Limited Collection · Enquire for Availability',
     },
   },
+  {
+    slug: 'design-slot-09',
+    video: 'https://drive.google.com/file/d/19Bw6FJdToTmzp8vWhU3SqHB1oIqMk6tH/preview',
+    collectionSlug: 'weddings-celebrations',
+    collectionName: 'Weddings & Destination Celebrations',
+    name: 'Tangerine & Rose Pink Lehenga Set',
+    subtitle: 'Draped tangerine choli paired with a rose-pink floral embroidered lehenga',
+    category: 'Weddings & Destination Celebrations',
+    craftSummary: 'Draped sweetheart bodice, embroidered straps & scalloped floral skirt',
+    story:
+      'Designed for sunlit wedding celebrations, balancing a vibrant tangerine bodice with a finely embroidered rose-pink lehenga and delicate dupatta.',
+    availabilityNote: 'Limited Collection · Pre-Book / Enquire',
+    customisationOptions: {
+      occasions: ['Weddings', 'Sangeet & Mehendi', 'Destination celebrations'],
+      sizing: ['Standard Size Consultation', 'Individual Fitting Appointment'],
+      notes: ['Original Studio Palette', 'Styling & Drape Consultation'],
+    },
+    gallery: [
+      {
+        angle: 'Front View',
+        code: 'NGS-09-A',
+        label: 'Tangerine & Rose Pink Lehenga Set front silhouette',
+        imageSrc: './assets/designs/ngs-09-front.jpg?v=40',
+      },
+      {
+        angle: 'Bodice Detail',
+        code: 'NGS-09-B',
+        label: 'Tangerine & Rose Pink Lehenga Set bodice detail',
+        imageSrc: './assets/designs/ngs-09-bodice.jpg?v=40',
+      },
+      {
+        angle: 'Side Profile',
+        code: 'NGS-09-C',
+        label: 'Tangerine & Rose Pink Lehenga Set side profile',
+        imageSrc: './assets/designs/ngs-09-side.jpg?v=40',
+      },
+      {
+        angle: 'Back View',
+        code: 'NGS-09-D',
+        label: 'Tangerine & Rose Pink Lehenga Set back view',
+        imageSrc: './assets/designs/ngs-09-back.jpg?v=40',
+      },
+      {
+        angle: 'Flair Detail',
+        code: 'NGS-09-E',
+        label: 'Tangerine & Rose Pink Lehenga Set flair detail',
+        imageSrc: './assets/designs/ngs-09-flair.jpg?v=40',
+      },
+    ],
+    commerce: {
+      availabilityMode: 'pre-book-enquiry',
+      cartEnabled: false,
+      sku: null,
+      priceInr: null,
+      priceDisplay: 'Limited Collection · Enquire for Availability',
+    },
+  },
 ];
 
 export function getCollectionBySlug(slug) {
