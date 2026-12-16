@@ -38,8 +38,8 @@ export const STUDIO_INFO = {
       'Neha Gandhi Studio is a contemporary Indian wear label creating refined, timeless pieces with an emphasis on thoughtful detailing, elevated craftsmanship, and modern elegance—designed for women who appreciate artistry, individuality, and enduring style.',
     portrait: {
       code: 'STUDIO-01',
-      label: 'Neha Gandhi Studio royal blue hand-embroidered editorial portrait',
-      imageSrc: './assets/studio/designer-portrait.jpg?v=40',
+      label: 'Neha Gandhi Studio editorial trio under scalloped arch',
+      imageSrc: './assets/studio/designer-portrait.jpg?v=41',
     },
   },
 
