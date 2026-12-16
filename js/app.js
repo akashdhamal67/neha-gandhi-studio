@@ -379,6 +379,8 @@ document.addEventListener('click', (e) => {
     const design = getDesignBySlug(slug);
     const frame = document.getElementById('design-main-frame');
     if (design && design.gallery[idx] && frame) {
+      const existingVideo = frame.querySelector('video');
+      if (existingVideo) existingVideo.pause();
       frame.innerHTML = renderMediaSlot(design.gallery[idx], {
         alt: `${design.name} — ${design.gallery[idx].angle}`,
         lazy: false,
@@ -389,6 +391,44 @@ document.addEventListener('click', (e) => {
       });
       thumbBtn.classList.add('is-active');
       thumbBtn.setAttribute('aria-selected', 'true');
+    }
+    return;
+  }
+
+  const videoThumbBtn = e.target.closest('[data-gallery-video]');
+  if (videoThumbBtn) {
+    const slug = videoThumbBtn.getAttribute('data-design-slug');
+    const design = getDesignBySlug(slug);
+    const frame = document.getElementById('design-main-frame');
+    if (design && design.video && frame) {
+      const posterSrc = design.gallery[0]?.imageSrc || '';
+      const isDriveEmbed = design.video.includes('drive.google.com');
+      if (isDriveEmbed) {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'design-main-video-iframe';
+        iframe.src = design.video;
+        iframe.title = `${design.name} video`;
+        iframe.allow = 'autoplay; fullscreen';
+        iframe.allowFullscreen = true;
+        frame.replaceChildren(iframe);
+      } else {
+        const video = document.createElement('video');
+        video.className = 'design-main-video';
+        video.controls = true;
+        video.playsInline = true;
+        if (posterSrc) video.poster = posterSrc;
+        const source = document.createElement('source');
+        source.src = design.video;
+        source.type = 'video/mp4';
+        video.appendChild(source);
+        frame.replaceChildren(video);
+      }
+      document.querySelectorAll('.design-thumb-btn').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      videoThumbBtn.classList.add('is-active');
+      videoThumbBtn.setAttribute('aria-selected', 'true');
     }
     return;
   }

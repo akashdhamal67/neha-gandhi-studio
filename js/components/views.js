@@ -465,6 +465,27 @@ export function renderDesignDetailView(slug) {
               `
                 )
                 .join('')}
+              ${
+                design.video
+                  ? `
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  class="design-thumb-btn design-thumb-video-btn"
+                  data-gallery-video="true"
+                  data-design-slug="${escapeHtml(design.slug)}"
+                  aria-label="Watch Video"
+                >
+                  <span class="design-thumb-video-wrap">
+                    ${renderMediaSlot(firstFrame, { alt: `${design.name} — Watch Video` })}
+                    <span class="design-thumb-play-icon" aria-hidden="true">&#9654;</span>
+                  </span>
+                  <span class="design-thumb-caption">Watch Video</span>
+                </button>
+              `
+                  : ''
+              }
             </div>
           </div>
 

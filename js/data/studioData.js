@@ -207,6 +207,7 @@ export const DESIGNS = [
   {
     id: 'ngs-01',
     slug: 'design-slot-01',
+    video: 'https://drive.google.com/file/d/1Uh1iZRMO7VFLWuLbkTazLh0FFYulz9o6/preview',
     collectionSlug: 'weddings-celebrations',
     collectionName: 'Weddings & Destination Celebrations',
     name: 'Heritage Crimson Ensemble',
@@ -252,6 +253,7 @@ export const DESIGNS = [
   {
     id: 'ngs-02',
     slug: 'design-slot-02',
+    video: 'https://drive.google.com/file/d/1v7qGRcIl680_IJYUKHgenwOYK3ygnRBD/preview',
     collectionSlug: 'weddings-celebrations',
     collectionName: 'Weddings & Destination Celebrations',
     name: 'Ivory Heritage Ensemble',
@@ -309,6 +311,7 @@ export const DESIGNS = [
   {
     id: 'ngs-03',
     slug: 'design-slot-03',
+    video: 'https://drive.google.com/file/d/1h2pveABI623RN3oPpU2M_KcLP4Zchohj/preview',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Mustard Gold Anarkali Set',
@@ -480,6 +483,7 @@ export const DESIGNS = [
   {
     id: 'ngs-06',
     slug: 'design-slot-06',
+    video: 'https://drive.google.com/file/d/1br4WEsPmmVX8mVZY9S1hj27vQ_QRxryD/preview',
     collectionSlug: 'cocktail-evening',
     collectionName: 'Cocktail & Special Dinners',
     name: 'Sculpted Tissue Draped Set',
