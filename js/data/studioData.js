@@ -534,6 +534,63 @@ export const DESIGNS = [
       priceDisplay: 'Limited Collection · Enquire for Availability',
     },
   },
+  {
+    slug: 'design-slot-07',
+    video: 'https://drive.google.com/file/d/10Gc3DGMbjjHytce1PaPPzMypM9SvJdfM/preview',
+    collectionSlug: 'festive-cultural',
+    collectionName: 'Festive & Cultural Edit',
+    name: 'Cobalt Blue Embroidered Lehenga Set',
+    subtitle: 'Vibrant cobalt lehenga with delicate silver buttis and a scalloped floral border',
+    category: 'Festive Celebrations & Special Dinners',
+    craftSummary: 'Silver-toned floral border embroidery, scattered buttis & tailored choli',
+    story:
+      'Designed for joyful festive gatherings, pairing a rich cobalt silhouette with refined silver-toned handwork and graceful movement.',
+    availabilityNote: 'Limited Collection · Pre-Book / Enquire',
+    customisationOptions: {
+      occasions: ['Festive celebrations', 'Sangeet & Mehendi', 'Special dinners'],
+      sizing: ['Standard Size Consultation', 'Individual Fitting Appointment'],
+      notes: ['Original Studio Palette', 'Styling & Drape Consultation'],
+    },
+    gallery: [
+      {
+        angle: 'Front View',
+        code: 'NGS-07-A',
+        label: 'Cobalt Blue Embroidered Lehenga Set front silhouette',
+        imageSrc: './assets/designs/ngs-07-front.jpg?v=40',
+      },
+      {
+        angle: 'Side Profile',
+        code: 'NGS-07-B',
+        label: 'Cobalt Blue Embroidered Lehenga Set side profile',
+        imageSrc: './assets/designs/ngs-07-side.jpg?v=40',
+      },
+      {
+        angle: 'Back View',
+        code: 'NGS-07-C',
+        label: 'Cobalt Blue Embroidered Lehenga Set back view',
+        imageSrc: './assets/designs/ngs-07-back.jpg?v=40',
+      },
+      {
+        angle: 'Bodice Detail',
+        code: 'NGS-07-D',
+        label: 'Cobalt Blue Embroidered Lehenga Set bodice detail',
+        imageSrc: './assets/designs/ngs-07-bodice.jpg?v=40',
+      },
+      {
+        angle: 'Flair Detail',
+        code: 'NGS-07-E',
+        label: 'Cobalt Blue Embroidered Lehenga Set flair detail',
+        imageSrc: './assets/designs/ngs-07-flair.jpg?v=40',
+      },
+    ],
+    commerce: {
+      availabilityMode: 'pre-book-enquiry',
+      cartEnabled: false,
+      sku: null,
+      priceInr: null,
+      priceDisplay: 'Limited Collection · Enquire for Availability',
+    },
+  },
 ];
 
 export function getCollectionBySlug(slug) {
