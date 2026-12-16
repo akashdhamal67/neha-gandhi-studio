@@ -66,6 +66,11 @@
     grid-template-columns: 1fr;
   }
 
+  .design-gallery-col,
+  .design-specs-col {
+    min-width: 0;
+  }
+
   .design-specs-col {
     position: static;
   }
