@@ -474,3 +474,8 @@
   object-position: center;
   background-color: transparent;
 }
+
+.design-main-video-iframe {
+  transform: scale(1.36);
+  transform-origin: center;
+}
