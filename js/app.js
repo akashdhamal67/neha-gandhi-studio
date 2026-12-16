@@ -406,7 +406,7 @@ document.addEventListener('click', (e) => {
       if (isDriveEmbed) {
         const iframe = document.createElement('iframe');
         iframe.className = 'design-main-video-iframe';
-        iframe.src = design.video;
+        iframe.src = `${design.video}?autoplay=1&mute=1`;
         iframe.title = `${design.name} video`;
         iframe.allow = 'autoplay; fullscreen';
         iframe.allowFullscreen = true;
@@ -414,6 +414,9 @@ document.addEventListener('click', (e) => {
       } else {
         const video = document.createElement('video');
         video.className = 'design-main-video';
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
         video.controls = true;
         video.playsInline = true;
         video.preload = 'metadata';

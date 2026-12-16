@@ -443,7 +443,13 @@ export function renderDesignDetailView(slug) {
         <div class="design-detail-grid">
           <div class="design-gallery-col">
             <div class="design-main-frame" id="design-main-frame">
-              ${renderMediaSlot(firstFrame, { alt: `${design.name} — ${firstFrame.angle}`, lazy: false })}
+              ${
+                design.video
+                  ? design.video.includes('drive.google.com')
+                    ? `<iframe class="design-main-video-iframe" src="${escapeHtml(design.video)}?autoplay=1&mute=1" title="${escapeHtml(design.name)} video" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                    : `<video class="design-main-video" autoplay muted loop playsinline controls preload="metadata" poster="${escapeHtml(firstFrame.imageSrc)}"><source src="${escapeHtml(design.video)}" type="video/mp4"></video>`
+                  : renderMediaSlot(firstFrame, { alt: `${design.name} — ${firstFrame.angle}`, lazy: false })
+              }
             </div>
 
             <div class="design-thumbs-row" role="tablist" aria-label="Garment angle selector">
@@ -453,8 +459,8 @@ export function renderDesignDetailView(slug) {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected="${index === 0 ? 'true' : 'false'}"
-                  class="design-thumb-btn ${index === 0 ? 'is-active' : ''}"
+                  aria-selected="${!design.video && index === 0 ? 'true' : 'false'}"
+                  class="design-thumb-btn ${!design.video && index === 0 ? 'is-active' : ''}"
                   data-gallery-index="${index}"
                   data-design-slug="${escapeHtml(design.slug)}"
                   aria-label="View ${escapeHtml(item.angle)}"
@@ -471,8 +477,8 @@ export function renderDesignDetailView(slug) {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected="false"
-                  class="design-thumb-btn design-thumb-video-btn"
+                  aria-selected="true"
+                  class="design-thumb-btn design-thumb-video-btn is-active"
                   data-gallery-video="true"
                   data-design-slug="${escapeHtml(design.slug)}"
                   aria-label="Watch Video"
