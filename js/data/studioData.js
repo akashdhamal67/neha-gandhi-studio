@@ -705,6 +705,63 @@ export const DESIGNS = [
       priceDisplay: 'Limited Collection · Enquire for Availability',
     },
   },
+  {
+    slug: 'design-slot-10',
+    video: 'https://drive.google.com/file/d/1ymjwG_LpJaIyaphPe-BTVNFwkMCkAkXy/preview',
+    collectionSlug: 'weddings-celebrations',
+    collectionName: 'Weddings & Destination Celebrations',
+    name: 'Rose Pink & Ivory Floral Lehenga Set',
+    subtitle: 'Sleeveless rose-pink choli paired with an ivory floral-embroidered lehenga',
+    category: 'Weddings & Destination Celebrations',
+    craftSummary: 'Pastel & gold floral sequin embroidery, tailored choli & embroidered dupatta',
+    story:
+      'Designed for refined daytime and destination celebrations, pairing an ivory floral skirt with a classic rose-pink bodice and delicate handwork.',
+    availabilityNote: 'Limited Collection · Pre-Book / Enquire',
+    customisationOptions: {
+      occasions: ['Weddings', 'Destination weddings', 'Daytime celebrations'],
+      sizing: ['Standard Size Consultation', 'Individual Fitting Appointment'],
+      notes: ['Original Studio Palette', 'Styling & Drape Consultation'],
+    },
+    gallery: [
+      {
+        angle: 'Front View',
+        code: 'NGS-10-A',
+        label: 'Rose Pink & Ivory Floral Lehenga Set front silhouette',
+        imageSrc: './assets/designs/ngs-10-front.jpg?v=40',
+      },
+      {
+        angle: 'Bodice Detail',
+        code: 'NGS-10-B',
+        label: 'Rose Pink & Ivory Floral Lehenga Set bodice detail',
+        imageSrc: './assets/designs/ngs-10-bodice.jpg?v=40',
+      },
+      {
+        angle: 'Side Profile',
+        code: 'NGS-10-C',
+        label: 'Rose Pink & Ivory Floral Lehenga Set side profile',
+        imageSrc: './assets/designs/ngs-10-side.jpg?v=40',
+      },
+      {
+        angle: 'Back View',
+        code: 'NGS-10-D',
+        label: 'Rose Pink & Ivory Floral Lehenga Set back view',
+        imageSrc: './assets/designs/ngs-10-back.jpg?v=40',
+      },
+      {
+        angle: 'Flair Detail',
+        code: 'NGS-10-E',
+        label: 'Rose Pink & Ivory Floral Lehenga Set flair detail',
+        imageSrc: './assets/designs/ngs-10-flair.jpg?v=40',
+      },
+    ],
+    commerce: {
+      availabilityMode: 'pre-book-enquiry',
+      cartEnabled: false,
+      sku: null,
+      priceInr: null,
+      priceDisplay: 'Limited Collection · Enquire for Availability',
+    },
+  },
 ];
 
 export function getCollectionBySlug(slug) {
