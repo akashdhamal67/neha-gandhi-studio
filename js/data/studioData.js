@@ -591,6 +591,63 @@ export const DESIGNS = [
       priceDisplay: 'Limited Collection · Enquire for Availability',
     },
   },
+  {
+    slug: 'design-slot-08',
+    video: 'https://drive.google.com/file/d/1OM51X2p8ZPre4xEKhaaq3KZJ2EH11ItE/preview',
+    collectionSlug: 'festive-cultural',
+    collectionName: 'Festive & Cultural Edit',
+    name: 'Magenta Gold-Embroidered Gharara Set',
+    subtitle: 'Vibrant magenta short kurti with gold geometric handwork and flared gharara',
+    category: 'Festive Celebrations & Special Dinners',
+    craftSummary: 'Gold geometric embroidery, scalloped hem & butti-sprinkled dupatta',
+    story:
+      'Designed for lively festive celebrations, pairing a richly detailed short kurti with fluid gharara volume and effortless grace.',
+    availabilityNote: 'Limited Collection · Pre-Book / Enquire',
+    customisationOptions: {
+      occasions: ['Festive celebrations', 'Sangeet & Mehendi', 'Special dinners'],
+      sizing: ['Standard Size Consultation', 'Individual Fitting Appointment'],
+      notes: ['Original Studio Palette', 'Styling & Drape Consultation'],
+    },
+    gallery: [
+      {
+        angle: 'Front View',
+        code: 'NGS-08-A',
+        label: 'Magenta Gold-Embroidered Gharara Set front silhouette',
+        imageSrc: './assets/designs/ngs-08-front.jpg?v=40',
+      },
+      {
+        angle: 'Side Profile',
+        code: 'NGS-08-B',
+        label: 'Magenta Gold-Embroidered Gharara Set side profile',
+        imageSrc: './assets/designs/ngs-08-side.jpg?v=40',
+      },
+      {
+        angle: 'Back View',
+        code: 'NGS-08-C',
+        label: 'Magenta Gold-Embroidered Gharara Set back view',
+        imageSrc: './assets/designs/ngs-08-back.jpg?v=40',
+      },
+      {
+        angle: 'Bodice Detail',
+        code: 'NGS-08-D',
+        label: 'Magenta Gold-Embroidered Gharara Set bodice detail',
+        imageSrc: './assets/designs/ngs-08-bodice.jpg?v=40',
+      },
+      {
+        angle: 'Dupatta Drape',
+        code: 'NGS-08-E',
+        label: 'Magenta Gold-Embroidered Gharara Set dupatta drape',
+        imageSrc: './assets/designs/ngs-08-dupatta.jpg?v=40',
+      },
+    ],
+    commerce: {
+      availabilityMode: 'pre-book-enquiry',
+      cartEnabled: false,
+      sku: null,
+      priceInr: null,
+      priceDisplay: 'Limited Collection · Enquire for Availability',
+    },
+  },
 ];
 
 export function getCollectionBySlug(slug) {
