@@ -128,11 +128,29 @@ function initRevealObserver() {
   const targets = document.querySelectorAll('.reveal-target');
   if (!targets.length) return;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (
+    typeof IntersectionObserver === 'undefined' ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
     targets.forEach((el) => el.classList.add('visible'));
     return;
   }
 
+  const revealVisibleTargets = (observer) => {
+    const viewportH = window.innerHeight || document.documentElement.clientHeight;
+    const margin = viewportH > 120 ? 24 : 0;
+    targets.forEach((el) => {
+      if (el.classList.contains('visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= viewportH - margin && rect.bottom >= 0) {
+        el.classList.add('visible');
+        observer.unobserve(el);
+      }
+    });
+  };
+
+  // threshold: 0 ensures tall sections (e.g. 19-card #signature-designs) reveal even when
+  // 12% of their height exceeds the viewport height on laptops and mobile devices.
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -142,10 +160,11 @@ function initRevealObserver() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0, rootMargin: '0px 0px -24px 0px' }
   );
 
   targets.forEach((el) => observer.observe(el));
+  revealVisibleTargets(observer);
 }
 
 /* Hero Autoplay Video with Smooth Reveal & Blocked-Autoplay Fallback */
