@@ -1,8 +1,8 @@
-import { getCollectionBySlug, getDesignBySlug } from './data/studioData.js?v=48';
+import { getCollectionBySlug, getDesignBySlug } from './data/studioData.js?v=51';
 import { renderMediaSlot } from './utils/mediaSlot.js?v=43';
-import { renderHeader, renderFooter } from './components/header.js?v=48';
+import { renderHeader, renderFooter } from './components/header.js?v=51';
 import { renderEnquiryModal, formatEnquirySummary } from './components/enquiryModal.js?v=43';
-import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=48';
+import { renderHomeView, renderCollectionView, renderDesignDetailView } from './components/views.js?v=51';
 
 const appRoot = document.getElementById('app');
 let pendingScrollSectionId = null;
@@ -44,6 +44,15 @@ function updateRouteMetadata(route) {
   }
 }
 
+function releaseActiveVideos() {
+  appRoot.querySelectorAll('video').forEach((video) => {
+    video.pause();
+    video.removeAttribute('src');
+    video.querySelectorAll('source').forEach((source) => source.remove());
+    video.load();
+  });
+}
+
 function renderApp({ scrollToTop = true } = {}) {
   const route = parseRoute();
   let pageHtml = '';
@@ -57,6 +66,7 @@ function renderApp({ scrollToTop = true } = {}) {
   }
 
   updateRouteMetadata(route);
+  releaseActiveVideos();
 
   appRoot.innerHTML = `
     ${renderHeader()}
@@ -167,7 +177,18 @@ function initRevealObserver() {
   revealVisibleTargets(observer);
 }
 
-/* Hero Autoplay Video with Smooth Reveal & Blocked-Autoplay Fallback */
+/* Hero & Product Video Autoplay with Smooth Reveal, Loop Safety & Fallback */
+function attachVideoLoopFallback(video) {
+  if (video.dataset.loopBound === 'true') return;
+  video.dataset.loopBound = 'true';
+  video.addEventListener('ended', () => {
+    if (video.loop && !video.hidden && document.contains(video)) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  });
+}
+
 function initHeroVideoPlayback() {
   const videos = document.querySelectorAll('.hero-media-layer video, .collection-hero-media video, .design-main-video');
   if (!videos.length) return;
@@ -176,16 +197,18 @@ function initHeroVideoPlayback() {
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
+    attachVideoLoopFallback(video);
 
     const markReady = () => video.classList.add('is-ready');
     const tryPlay = () => {
-      if (!document.contains(video)) return;
+      if (video.hidden || !document.contains(video)) return;
       video.muted = true;
       const promise = video.play();
       if (promise !== undefined) {
         promise.then(markReady).catch(() => {
           markReady();
           const resumeOnInteract = () => {
+            if (video.hidden || !document.contains(video)) return;
             video.muted = true;
             video.play().catch(() => {});
           };
@@ -465,6 +488,7 @@ document.addEventListener('click', (e) => {
           source.src = design.video;
           source.type = 'video/mp4';
           video.appendChild(source);
+          attachVideoLoopFallback(video);
           frame.replaceChildren(video);
           video.play().catch(() => {});
         }

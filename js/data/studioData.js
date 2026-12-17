@@ -207,7 +207,7 @@ export const DESIGNS = [
   {
     id: 'ngs-01',
     slug: 'design-slot-01',
-    video: './assets/videos/video-08.mp4',
+    video: './assets/videos/video-08.mp4?v=51',
     collectionSlug: 'weddings-celebrations',
     collectionName: 'Weddings & Destination Celebrations',
     name: 'Heritage Crimson Ensemble',
@@ -253,7 +253,7 @@ export const DESIGNS = [
   {
     id: 'ngs-02',
     slug: 'design-slot-02',
-    video: './assets/videos/video-13.mp4',
+    video: './assets/videos/video-13.mp4?v=51',
     collectionSlug: 'weddings-celebrations',
     collectionName: 'Weddings & Destination Celebrations',
     name: 'Ivory Heritage Ensemble',
@@ -311,7 +311,7 @@ export const DESIGNS = [
   {
     id: 'ngs-03',
     slug: 'design-slot-03',
-    video: './assets/videos/video-17.mp4',
+    video: './assets/videos/video-17.mp4?v=51',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Mustard Gold Anarkali Set',
@@ -369,7 +369,7 @@ export const DESIGNS = [
   {
     id: 'ngs-04',
     slug: 'design-slot-04',
-    video: './assets/videos/video-10.mp4',
+    video: './assets/videos/video-10.mp4?v=51',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Plum Zari Lehenga Set',
@@ -427,7 +427,7 @@ export const DESIGNS = [
   {
     id: 'ngs-05',
     slug: 'design-slot-05',
-    video: './assets/videos/video-07.mp4',
+    video: './assets/videos/video-07.mp4?v=51',
     collectionSlug: 'cocktail-evening',
     collectionName: 'Cocktail & Special Dinners',
     name: 'Architectural Cape Ensemble',
@@ -485,7 +485,7 @@ export const DESIGNS = [
   {
     id: 'ngs-06',
     slug: 'design-slot-06',
-    video: './assets/videos/video-04.mp4',
+    video: './assets/videos/video-04.mp4?v=51',
     collectionSlug: 'cocktail-evening',
     collectionName: 'Cocktail & Special Dinners',
     name: 'Sculpted Tissue Draped Set',
@@ -536,7 +536,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-07',
-    video: './assets/videos/video-15.mp4',
+    video: './assets/videos/video-15.mp4?v=51',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Cobalt Blue Embroidered Lehenga Set',
@@ -593,7 +593,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-08',
-    video: './assets/videos/video-16.mp4',
+    video: './assets/videos/video-16.mp4?v=51',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Magenta Gold-Embroidered Gharara Set',
@@ -650,7 +650,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-09',
-    video: './assets/videos/video-14.mp4',
+    video: './assets/videos/video-14.mp4?v=51',
     collectionSlug: 'weddings-celebrations',
     collectionName: 'Weddings & Destination Celebrations',
     name: 'Tangerine & Rose Pink Lehenga Set',
@@ -707,7 +707,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-10',
-    video: './assets/videos/video-11.mp4',
+    video: './assets/videos/video-11.mp4?v=51',
     collectionSlug: 'weddings-celebrations',
     collectionName: 'Weddings & Destination Celebrations',
     name: 'Rose Pink & Ivory Floral Lehenga Set',
@@ -764,7 +764,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-11',
-    video: './assets/videos/video-12.mp4',
+    video: './assets/videos/video-12.mp4?v=51',
     collectionSlug: 'weddings-celebrations',
     collectionName: 'Weddings & Destination Celebrations',
     name: 'Blush Pink Embroidered Lehenga Set',
@@ -821,7 +821,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-12',
-    video: './assets/videos/video-01.mp4',
+    video: './assets/videos/video-01.mp4?v=51',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Rust Vermilion Embroidered Kurta Set',
@@ -878,7 +878,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-13',
-    video: './assets/videos/video-02.mp4',
+    video: './assets/videos/video-02.mp4?v=51',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Deep Plum Anarkali Set',
@@ -904,7 +904,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-14',
-    video: './assets/videos/video-03.mp4',
+    video: './assets/videos/video-03.mp4?v=51',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Burnt Terracotta Sharara Set',
@@ -930,7 +930,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-15',
-    video: './assets/videos/video-05.mp4',
+    video: './assets/videos/video-05.mp4?v=51',
     collectionSlug: 'cocktail-evening',
     collectionName: 'Cocktail & Evening',
     name: 'Midnight Sapphire Corset Gown',
@@ -956,7 +956,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-16',
-    video: './assets/videos/video-06.mp4',
+    video: './assets/videos/video-06.mp4?v=51',
     collectionSlug: 'cocktail-evening',
     collectionName: 'Cocktail & Evening',
     name: 'Midnight Navy Sheer-Cape Lehenga Set',
@@ -982,7 +982,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-17',
-    video: './assets/videos/video-10.mp4',
+    video: './assets/videos/video-10.mp4?v=51',
     collectionSlug: 'festive-cultural',
     collectionName: 'Festive & Cultural Edit',
     name: 'Royal Violet Zari Lehenga Set',
@@ -1008,7 +1008,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-18',
-    video: './assets/videos/video-09.mp4',
+    video: './assets/videos/video-09.mp4?v=51',
     collectionSlug: 'weddings-celebrations',
     collectionName: 'Weddings & Destination Celebrations',
     name: 'Lavender Sequin Lehenga Set',
@@ -1034,7 +1034,7 @@ export const DESIGNS = [
   },
   {
     slug: 'design-slot-19',
-    video: './assets/videos/video-11.mp4',
+    video: './assets/videos/video-11.mp4?v=51',
     collectionSlug: 'weddings-celebrations',
     collectionName: 'Weddings & Destination Celebrations',
     name: 'Rosewood Jacket & Ivory Floral Lehenga Set',
